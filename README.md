@@ -1,4 +1,4 @@
-# Contributors Shortcode
+# OHB Contributors Shortcode
 
 Display GitHub contributors from one or more public repositories on a WordPress page. The plugin combines contribution counts by GitHub username and lists the highest totals first.
 
