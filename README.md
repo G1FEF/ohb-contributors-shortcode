@@ -42,3 +42,14 @@ The shortcode name comes from your settings. You can create more shortcodes for 
 ## Refresh the list
 
 The plugin caches each shortcode’s results for 30 minutes. To refresh all saved lists immediately, open **Contributor Shortcodes → Saved Shortcodes** and select **Re-Sync**.
+
+## Publishing a release
+
+Update the version in `contributors-shortcode.php` (including the stylesheet version) and the stable tag in `README.txt`. Commit and push the changes to `main`. From that commit, push a new version tag, replacing `vX.Y.Z` with the version you just prepared.
+
+```sh
+git tag -a vX.Y.Z -m "Release vX.Y.Z"
+git push origin vX.Y.Z
+```
+
+The [release workflow](https://github.com/G1FEF/ohb-contributors-shortcode/actions/workflows/release.yml) checks the tag against the plugin header, packages the tagged files under `contributors-shortcode/` and publishes a GitHub release with `contributors-shortcode-X.Y.Z.zip` attached. A version mismatch stops publication.
