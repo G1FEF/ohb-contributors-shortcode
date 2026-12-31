@@ -2,8 +2,9 @@
 /**
  * Plugin Name: Contributors Shortcode
  * Plugin URI: https://github.com/G1FEF/ohb-contributors-shortcode
+ * Update URI: https://github.com/G1FEF/ohb-contributors-shortcode
  * Description: Fetches contributor data from GitHub API and displays the data using shortcodes.
- * Version: 1.2.2
+ * Version: 1.3.0
  * Requires at least: 7.1
  * Tested up to: 7.1
  * Requires PHP: 8.0
@@ -16,6 +17,8 @@
 if (!defined('ABSPATH')) {
 	exit;
 }
+
+(require __DIR__ . '/github-updates.php')(__FILE__);
 
 final class GitHub_Contributors_Shortcode {
 	private const CACHE_TTL = 30 * MINUTE_IN_SECONDS;
@@ -47,7 +50,7 @@ final class GitHub_Contributors_Shortcode {
 			'contributors-shortcode',
 			plugin_dir_url(__FILE__) . 'contributors-shortcode.css',
 			array(),
-			'1.2.2'
+			'1.3.0'
 		);
 	}
 
